@@ -7,13 +7,22 @@ public class product {
     private  int categoryID;
     private String quantityPerUnit;
     private double unitePrice;
+    private int unitsInStock;
     private int unitsOnOrder;
     private int reorderLevel;
     private boolean discontinued;
 
 
+    public int getUnitsInStock() {
+        return unitsInStock;
+    }
+
+    public void setUnitsInStock(int unitsInStock) {
+        this.unitsInStock = unitsInStock;
+    }
+
     public product(int id, String productName, int supplierID, int categoryID,
-                   String quantityPerUnit, double unitePrice, int unitsOnOrder,
+                   String quantityPerUnit, double unitePrice, int unitsInStock, int unitsOnOrder,
                    boolean discontinued, int reorderLevel) {
 
         this.id = id;
@@ -22,6 +31,7 @@ public class product {
         this.categoryID = categoryID;
         this.quantityPerUnit = quantityPerUnit;
         this.unitePrice = unitePrice;
+        this.unitsInStock = unitsInStock;
         this.unitsOnOrder = unitsOnOrder;
         this.discontinued = discontinued;
         this.reorderLevel = reorderLevel;
@@ -106,6 +116,7 @@ public class product {
                 ", Category ID: " + categoryID +
                 ", Quantity Per Unit: " + quantityPerUnit +
                 ", Unit Price: $" + unitePrice +
+                ", Unit in Stock: " + unitsInStock +
                 ", Units On Order: " + unitsOnOrder +
                 ", Reorder Level: " + reorderLevel +
                 ", Discontinued: " + discontinued;

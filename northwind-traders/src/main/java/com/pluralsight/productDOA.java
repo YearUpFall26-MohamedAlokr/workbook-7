@@ -47,6 +47,7 @@ public class productDOA {
                 int CategoryID = resultset.getInt("CategoryID");
                 String QuantityPerUnit = resultset.getString("QuantityPerUnit");
                 double UnitPrice = resultset.getDouble("UnitPrice");
+                int UnitsInStock = resultset.getInt("UnitsInStock");
                 int UnitsOnOrder = resultset.getInt("UnitsOnOrder");
                 int ReorderLevel = resultset.getInt("ReorderLevel");
                 boolean Discontinued = resultset.getBoolean("Discontinued");
@@ -58,6 +59,7 @@ public class productDOA {
                         CategoryID,
                         QuantityPerUnit,
                         UnitPrice,
+                        UnitsInStock,
                         UnitsOnOrder,
                         Discontinued,
                         ReorderLevel
