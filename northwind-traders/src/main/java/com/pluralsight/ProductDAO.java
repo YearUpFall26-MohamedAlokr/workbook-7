@@ -71,4 +71,74 @@ public class ProductDAO {
 
         return products;
     }
+
+
+    public List<product> getProductsByCategory(int categoryID) throws SQLException {
+
+        String sql = """
+            SELECT ProductID,
+                   ProductName,
+                   SupplierID,
+                   CategoryID,
+                   QuantityPerUnit,
+                   UnitPrice,
+                   UnitsInStock,
+                   UnitsOnOrder,
+                   ReorderLevel,
+                   Discontinued
+            FROM products
+            WHERE CategoryID = ?;
+            """;
+
+        List<product> products = new ArrayList<>();
+
+        BasicDataSource dataSource = new BasicDataSource();
+
+        dataSource.setUrl("jdbc:mysql://localhost:3306/northwind");
+        dataSource.setUsername("root");
+        dataSource.setPassword("yearup26");
+
+        try (BasicDataSource ds = dataSource;
+             Connection connection = ds.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, categoryID);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+
+                    int ProductID = resultSet.getInt("ProductID");
+                    String ProductName = resultSet.getString("ProductName");
+                    int SupplierID = resultSet.getInt("SupplierID");
+                    int CategoryID = resultSet.getInt("CategoryID");
+                    String QuantityPerUnit = resultSet.getString("QuantityPerUnit");
+                    double UnitPrice = resultSet.getDouble("UnitPrice");
+                    int UnitsInStock = resultSet.getInt("UnitsInStock");
+                    int UnitsOnOrder = resultSet.getInt("UnitsOnOrder");
+                    int ReorderLevel = resultSet.getInt("ReorderLevel");
+                    boolean Discontinued = resultSet.getBoolean("Discontinued");
+
+                    product p = new product(
+                            ProductID,
+                            ProductName,
+                            SupplierID,
+                            CategoryID,
+                            QuantityPerUnit,
+                            UnitPrice,
+                            UnitsInStock,
+                            UnitsOnOrder,
+                            Discontinued,
+                            ReorderLevel
+                    );
+
+                    p.setUnitsInStock(resultSet.getInt("UnitsInStock"));
+
+                    products.add(p);
+                }
+            }
+        }
+
+        return products;
+    }
 }
