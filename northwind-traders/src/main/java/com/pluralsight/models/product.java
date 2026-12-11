@@ -123,5 +123,8 @@ public class product {
     }
 
 
+    public static class CustomerDOA {
+
+    }
 }
 
